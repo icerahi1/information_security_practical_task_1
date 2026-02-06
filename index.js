@@ -16,6 +16,7 @@ const ALPHABET = [
   "M",
   "N",
   "O",
+  "P",
   "Q",
   "R",
   "S",
@@ -91,9 +92,9 @@ const advancedMode = (text, key, decrypt = false) => {
       let newIndex;
 
       if (!decrypt) {
-        newIndex = (mIndex + kIndex) % nOfChar;
+        newIndex = (mIndex + kIndex) % nOfChar; //formula C=m+k mod n
       } else {
-        newIndex = (mIndex - kIndex + nOfChar) % nOfChar;
+        newIndex = (mIndex - kIndex + nOfChar) % nOfChar; //formula (c-k+n) mod n
       }
 
       result += String.fromCharCode(newIndex + startAscii);
@@ -104,20 +105,23 @@ const advancedMode = (text, key, decrypt = false) => {
   return result;
 };
 
+
+
+
 //Console Interface
 async function main() {
   console.log("==Vigenere Cipher Implementation===");
   try {
     let mode = "";
-    while (mode !== "!" && mode !== "2") {
-      mode = await askQuestion("\n Select Mode (1: BASIC 2: ADVANCED:");
+    while (mode !== "1" && mode !== "2") {
+      mode = await askQuestion("\n Select Mode (1: BASIC 2: ADVANCED): ");
       if (mode !== "1" && mode !== "2") {
         console.log("Invalid Input. Please enter 1 or 2.");
       }
     }
 
     //take input text
-    const plainText = await askQuestion("Enter Plaintext");
+    const plainText = await askQuestion("Enter Plaintext: ");
 
     let key = "";
     while (key.length == 0) {
@@ -131,11 +135,11 @@ async function main() {
     if (mode == "1") {
       console.log("\n ### Mode 1: Basic (A-Z) only ###");
       encrypted = basicMode(plainText, key, false);
-      decrypted = basicMode(plainText, key, true);
+      decrypted = basicMode(encrypted, key, true);
     } else {
       console.log("\n ### Mode 2: Advanced (Ascii 32-126)  ###");
       encrypted = advancedMode(plainText, key, false);
-      decrypted = advancedMode(plainText, key, true);
+      decrypted = advancedMode(encrypted, key, true);
     }
 
     //final output display
